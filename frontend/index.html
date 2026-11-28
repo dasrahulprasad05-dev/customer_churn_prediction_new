@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Estimate customer churn probability from five customer details.">
+  <title>Telco Customer Churn Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Customer Churn Predictor</h1>
+      <p>Enter five customer details to see the model's estimated chance of churn.</p>
+    </header>
+
+    <form id="churnForm">
+      <section>
+        <h2>Customer details</h2>
+        <div id="formFields" class="grid"></div>
+        <p class="hint">If Internet service is “No”, choose “No internet service” for Tech support.</p>
+      </section>
+      <button type="submit" id="submitBtn">Estimate churn</button>
+    </form>
+
+    <p id="errorText" class="error hidden" role="alert"></p>
+
+    <section id="result" class="result hidden" aria-live="polite">
+      <h2>Prediction</h2>
+      <div class="meter" aria-hidden="true"><div id="meterFill"></div></div>
+      <p class="probability"><span id="probText">0.0%</span> estimated churn probability</p>
+      <p class="badge" id="riskBadge">Low risk</p>
+      <p id="messageText"></p>
+      <div id="flagsBox" class="hidden">
+        <h3>Dataset indicators</h3>
+        <ul id="flagsList" class="chips"></ul>
+        <small>These are simple dataset patterns, not explanations of the model's decision.</small>
+      </div>
+      <p class="disclaimer">For learning purposes only. This estimate is not a certainty or a basis for making decisions about customers.</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
