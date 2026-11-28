@@ -1,4 +1,4 @@
-"""Train and evaluate the five-input telecom customer churn model.
+"""Train and evaluate the seven-input telecom customer churn model.
 
 Run from the project root:
     python backend/train_model.py --data "D:/path/WA_Fn-UseC_-Telco-Customer-Churn.csv"

@@ -1,4 +1,4 @@
-"""FastAPI service for the five-input Telco Customer Churn model."""
+"""FastAPI service for the seven-input Telco Customer Churn model."""
 
 import json
 import logging
@@ -19,8 +19,8 @@ model_info = json.loads(MODEL_INFO_PATH.read_text(encoding="utf-8")) if MODEL_IN
 
 app = FastAPI(
     title="Telco Customer Churn Prediction API",
-    description="Estimate customer churn probability from five customer inputs.",
-    version="2.0.0",
+    description="Estimate customer churn probability from seven customer inputs.",
+    version="3.0.0",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -36,6 +36,13 @@ class Customer(BaseModel):
     MonthlyCharges: float = Field(gt=0, le=200, allow_inf_nan=False, description="Monthly bill in USD")
     InternetService: Literal["DSL", "Fiber optic", "No"]
     TechSupport: Literal["Yes", "No", "No internet service"]
+    PaymentMethod: Literal[
+        "Electronic check",
+        "Mailed check",
+        "Bank transfer (automatic)",
+        "Credit card (automatic)",
+    ]
+    MultipleLines: Literal["Yes", "No", "No phone service"]
 
     @model_validator(mode="after")
     def support_matches_internet_service(self):
@@ -53,6 +60,8 @@ class Customer(BaseModel):
                 "MonthlyCharges": 85.5,
                 "InternetService": "Fiber optic",
                 "TechSupport": "No",
+                "PaymentMethod": "Electronic check",
+                "MultipleLines": "Yes",
             }
         }
     }
@@ -88,6 +97,8 @@ def warning_flags(customer: Customer) -> list[str]:
         flags.append("Monthly charges are high")
     if customer.TechSupport == "No":
         flags.append("No technical support")
+    if customer.PaymentMethod == "Electronic check":
+        flags.append("Electronic check payment method")
     return flags
 
 

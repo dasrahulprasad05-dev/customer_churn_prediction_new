@@ -1,14 +1,10 @@
 # Telco Customer Churn Prediction
 
-A small full-stack machine-learning demo that estimates the probability that a telecom customer will leave. It uses five inputs from the public Telco Customer Churn dataset, a scikit-learn preprocessing/model pipeline, a FastAPI service, and a browser form.
+A complete customer churn prediction project adapted from the supplied employee attrition codebase and rebuilt for the Telco Customer Churn dataset. It includes data exploration, model training, a saved scikit-learn pipeline, a FastAPI service, automated checks, and a browser form.
 
 ## Inputs
 
-- Customer tenure in months
-- Contract type
-- Monthly charges
-- Internet service type
-- Whether technical support is included
+The web form uses seven dataset fields: customer tenure, contract type, monthly charges, internet service, technical support, payment method, and multiple phone lines. Payment method and multiple phone lines were selected after comparing candidate fields with cross-validation on the training data.
 
 The returned probability is a model estimate from historical records. It is not a guarantee, causal explanation, or suitable basis for decisions about real customers.
 
@@ -58,4 +54,4 @@ notebook/  dataset exploration and training notes
 
 ## Resume description
 
-**Telco Customer Churn Prediction | Python, pandas, scikit-learn, FastAPI, HTML/CSS/JavaScript** — Built a full-stack ML demo that estimates customer churn probability from five service and billing inputs. Implemented leakage-safe preprocessing and cross-validated model selection, evaluated on a stratified held-out set, and served predictions through a validated REST API and interactive web form. Add the actual test metrics from `backend/model_info.json` when describing model performance.
+**Telco Customer Churn Prediction | Python, pandas, scikit-learn, FastAPI, HTML/CSS/JavaScript** — Built a full-stack ML application that estimates customer churn probability from seven service and billing inputs. Implemented leakage-safe preprocessing, cross-validated feature/model selection, evaluation on a stratified held-out set, and prediction serving through a validated REST API and interactive web form. Add the actual test metrics from `backend/model_info.json` when describing model performance.

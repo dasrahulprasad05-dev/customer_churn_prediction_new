@@ -7,6 +7,8 @@ const fields = [
   { name: "MonthlyCharges", label: "Monthly charges ($)", type: "number", min: 0, max: 200, step: 0.01, value: 70 },
   { name: "InternetService", label: "Internet service", type: "select", options: ["DSL", "Fiber optic", "No"] },
   { name: "TechSupport", label: "Tech support", type: "select", options: ["Yes", "No", "No internet service"] },
+  { name: "PaymentMethod", label: "Payment method", type: "select", options: ["Electronic check", "Mailed check", "Bank transfer (automatic)", "Credit card (automatic)"] },
+  { name: "MultipleLines", label: "Multiple phone lines", type: "select", options: ["Yes", "No", "No phone service"] },
 ];
 
 const form = document.getElementById("churnForm");
@@ -57,6 +59,8 @@ form.addEventListener("submit", async (event) => {
     MonthlyCharges: Number(form.elements.MonthlyCharges.value),
     InternetService: internet.value,
     TechSupport: support.value,
+    PaymentMethod: form.elements.PaymentMethod.value,
+    MultipleLines: form.elements.MultipleLines.value,
   };
   try {
     const response = await fetch(`${API_URL}/predict`, {
