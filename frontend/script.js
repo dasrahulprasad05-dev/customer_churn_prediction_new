@@ -4,7 +4,7 @@ const API_URL = ["localhost", "127.0.0.1", ""].includes(window.location.hostname
 const fields = [
   { name: "tenure", label: "Tenure (months)", type: "number", min: 0, max: 72, value: 12 },
   { name: "Contract", label: "Contract", type: "select", options: ["Month-to-month", "One year", "Two year"] },
-  { name: "MonthlyCharges", label: "Monthly charges ($)", type: "number", min: 0, max: 200, step: 0.01, value: 70 },
+  { name: "MonthlyCharges", label: "Monthly charges ($)", type: "number", min: 0.01, max: 200, step: 0.01, value: 70 },
   { name: "InternetService", label: "Internet service", type: "select", options: ["DSL", "Fiber optic", "No"] },
   { name: "TechSupport", label: "Tech support", type: "select", options: ["Yes", "No", "No internet service"] },
   { name: "PaymentMethod", label: "Payment method", type: "select", options: ["Electronic check", "Mailed check", "Bank transfer (automatic)", "Credit card (automatic)"] },
@@ -67,7 +67,12 @@ form.addEventListener("submit", async (event) => {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.detail || "Prediction failed. Check that the API is running.");
+    if (!response.ok) {
+      const detail = Array.isArray(data.detail)
+        ? data.detail.map((item) => `${item.loc?.at(-1) ?? "input"}: ${item.msg}`).join("; ")
+        : typeof data.detail === "string" ? data.detail : "Prediction failed. Check the submitted values.";
+      throw new Error(detail);
+    }
     const probability = Number(data.churn_probability) * 100;
     document.getElementById("probText").textContent = `${probability.toFixed(1)}%`;
     document.getElementById("meterFill").style.width = `${Math.min(100, Math.max(0, probability))}%`;

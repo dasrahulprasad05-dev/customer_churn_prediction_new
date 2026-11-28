@@ -52,10 +52,21 @@ def test_seven_inputs_affect_prediction():
     assert any(value != base for value in probabilities)
 
 
+def test_monthly_charge_estimate_changes_smoothly_for_fixed_profile():
+    profile = {**SAMPLE, "PaymentMethod": "Mailed check", "MultipleLines": "No"}
+    estimates = []
+    for charge in (70, 100, 150):
+        response = client.post("/predict", json={**profile, "MonthlyCharges": charge})
+        assert response.status_code == 200
+        estimates.append(response.json()["churn_probability"])
+    assert max(abs(right - left) for left, right in zip(estimates, estimates[1:])) < 0.10
+
+
 def test_invalid_categories_and_inconsistent_service_are_rejected():
     assert client.post("/predict", json={**SAMPLE, "Contract": "Flexible"}).status_code == 422
     assert client.post("/predict", json={**SAMPLE, "InternetService": "No"}).status_code == 422
     assert client.post("/predict", json={**SAMPLE, "PaymentMethod": "Cash"}).status_code == 422
+    assert client.post("/predict", json={**SAMPLE, "MonthlyCharges": 0}).status_code == 422
 
 
 def test_missing_field_and_out_of_range_are_rejected():

@@ -19,7 +19,7 @@ backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
 backend\.venv\Scripts\python.exe -m uvicorn main:app --app-dir backend --reload
 ```
 
-Keep the terminal running. Open <http://127.0.0.1:8000/app/> for the web form or <http://127.0.0.1:8000/docs> to try the API. Stop the server with Ctrl+C.
+Keep the terminal running. Open <http://127.0.0.1:8000/app/> for the web form or <http://127.0.0.1:8000/docs> to try the API. Stop the server with Ctrl+C. CORS allows local development origins by default; set `ALLOWED_ORIGINS` to a comma-separated list of trusted origins when deploying.
 
 The trained model is included, so you do not need the CSV to run predictions.
 
@@ -42,7 +42,7 @@ backend\.venv\Scripts\python.exe -m pytest -q backend
 
 ## Model evaluation
 
-On the stratified 20% held-out split (1,409 rows), the selected Random Forest achieved **75.37% accuracy**, **52.62% precision**, **72.46% recall**, **60.97% F1**, and **83.71% ROC-AUC**. These are dataset-specific results, not a guarantee of real-world performance. See `backend/model_info.json` for the full metrics and confusion matrix.
+On the stratified 20% held-out split (1,409 rows), the smoother selected Random Forest achieved **75.51% accuracy**, **52.58% precision**, **79.14% recall**, **63.18% F1**, and **84.26% ROC-AUC**. These are dataset-specific results, not a guarantee of real-world performance. See `backend/model_info.json` for the full metrics and confusion matrix.
 
 ## Project layout
 
@@ -54,4 +54,4 @@ notebook/  dataset exploration and training notes
 
 ## Resume description
 
-**Telco Customer Churn Prediction | Python, pandas, scikit-learn, FastAPI, HTML/CSS/JavaScript** — Built a full-stack ML application that estimates churn probability from seven customer service and billing inputs. Implemented leakage-safe preprocessing, cross-validated model selection, and a validated REST API with an interactive web form; achieved 60.97% F1 and 83.71% ROC-AUC on a stratified held-out set from the Telco dataset.
+**Telco Customer Churn Prediction | Python, pandas, scikit-learn, FastAPI, HTML/CSS/JavaScript** — Built a full-stack ML application that estimates churn probability from seven customer service and billing inputs. Implemented leakage-safe preprocessing, cross-validated model selection, and a validated REST API with an interactive web form; achieved 63.18% F1 and 84.26% ROC-AUC on a stratified held-out set from the Telco dataset.
