@@ -62,4 +62,3 @@ def test_missing_field_and_out_of_range_are_rejected():
     missing = {key: value for key, value in SAMPLE.items() if key != "tenure"}
     assert client.post("/predict", json=missing).status_code == 422
     assert client.post("/predict", json={**SAMPLE, "tenure": 100}).status_code == 422
-

@@ -42,7 +42,7 @@ backend\.venv\Scripts\python.exe -m pytest -q backend
 
 ## Model evaluation
 
-See `backend/model_info.json` for the measured held-out accuracy, precision, recall, F1, ROC-AUC, test-set size, and confusion matrix. These scores describe only the provided dataset and this fixed split; do not describe them as a guarantee of real-world performance.
+On the stratified 20% held-out split (1,409 rows), the selected Random Forest achieved **75.37% accuracy**, **52.62% precision**, **72.46% recall**, **60.97% F1**, and **83.71% ROC-AUC**. These are dataset-specific results, not a guarantee of real-world performance. See `backend/model_info.json` for the full metrics and confusion matrix.
 
 ## Project layout
 
@@ -54,4 +54,4 @@ notebook/  dataset exploration and training notes
 
 ## Resume description
 
-**Telco Customer Churn Prediction | Python, pandas, scikit-learn, FastAPI, HTML/CSS/JavaScript** — Built a full-stack ML application that estimates customer churn probability from seven service and billing inputs. Implemented leakage-safe preprocessing, cross-validated feature/model selection, evaluation on a stratified held-out set, and prediction serving through a validated REST API and interactive web form. Add the actual test metrics from `backend/model_info.json` when describing model performance.
+**Telco Customer Churn Prediction | Python, pandas, scikit-learn, FastAPI, HTML/CSS/JavaScript** — Built a full-stack ML application that estimates churn probability from seven customer service and billing inputs. Implemented leakage-safe preprocessing, cross-validated model selection, and a validated REST API with an interactive web form; achieved 60.97% F1 and 83.71% ROC-AUC on a stratified held-out set from the Telco dataset.

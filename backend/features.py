@@ -23,4 +23,3 @@ CATEGORICAL_FIELDS = (
 def select_inputs(row: dict) -> dict:
     """Return the model's seven inputs in the expected, stable order."""
     return {field: row[field] for field in INPUT_FIELDS}
-
